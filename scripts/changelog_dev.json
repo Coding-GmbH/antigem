@@ -1,6 +1,7 @@
 {
   "3.0.0-beta.10": [
     "Merge upstream Beta 10 through 21bb781d, including side questions and memory limits for Markdown and HTML exports. Keep the fork’s tool and container translations.",
+    "Keep conversation exports tied to the agent bridge while an independent Droidspaces workspace is open in the IDE.",
     "Use Coding-GmbH for the pinned Droidspaces and Termux:X11 sources. Select the Gitea build runner directly with kriz-build and accept Ubuntu OpenJDK 21 from the runner image.",
     "On main-dev, update the ARM64 Droidspaces engine to ce60248e. Read past 16 KiB when looking for entries in system files and test late matches in long lines. Keep the existing BusyBox, boot module and X11 setup."
   ],
