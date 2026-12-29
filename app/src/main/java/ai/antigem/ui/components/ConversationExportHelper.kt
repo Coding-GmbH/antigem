@@ -13,6 +13,7 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.core.content.FileProvider
+import ai.antigem.data.daemon.IdeDaemonManager
 import ai.antigem.data.files.storage.StorageEndpoint
 import ai.antigem.data.memory.MemoryPageTooLarge
 import ai.antigem.data.preferences.AuthPreferences
@@ -51,7 +52,7 @@ object ConversationExportHelper {
         try {
             val title = conversation.title
             val conversationId = conversation.id
-            val bridge = StorageEndpoint(context)
+            val bridge = StorageEndpoint(context, IdeDaemonManager)
             val hub = AuthPreferences.currentHubUrl
             fun checkConnection() {
                 check(bridge.current() && hub == AuthPreferences.currentHubUrl) {
