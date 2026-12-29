@@ -118,7 +118,7 @@ Es wurde keine Portregel gespeichert und kein echter Gast geändert. Test-App un
 
 **AntiGem-2.0.9-Network.apk** · ARM64-Debug · `ai.antidev` · Version 2.0.9, Code 169 · Build aus `24ca301e` · Sprachen `59f164d` · Android-Plugin `d74a78a`. Die Anleitung zu [NAT und Ports](antigem-container-und-pakete.md#nat-und-ports) beschreibt die Freigabe und das Entfernen einzelner Regeln.
 
-Die Arbeitskopie von `kriz84/Droidspaces-OSS` wurde auf `dev` bei `e7ccc295` aktualisiert. Der AntiGem-Patch passt weiterhin. Das APK enthält wie der vorherige Build die Engine bei `863eed3c` mit dem AntiGem-Subnetz. Die beiden Revisionen verwenden dieselbe Logik zum Einlesen und Speichern der Regeln. Der neue Fix für die Überwachung von `ip_forward` gehört noch nicht zum APK. Die laufende Engine und das Boot-Modul wurden auf dem Gerät nicht ersetzt.
+Die Arbeitskopie von `Coding-GmbH/Droidspaces-OSS` wurde auf `dev` bei `e7ccc295` aktualisiert. Der AntiGem-Patch passt weiterhin. Das APK enthält wie der vorherige Build die Engine bei `863eed3c` mit dem AntiGem-Subnetz. Die beiden Revisionen verwenden dieselbe Logik zum Einlesen und Speichern der Regeln. Der neue Fix für die Überwachung von `ip_forward` gehört noch nicht zum APK. Die laufende Engine und das Boot-Modul wurden auf dem Gerät nicht ersetzt.
 
 | Prüfung am 20.12.2026 | Ergebnis |
 |---|---|

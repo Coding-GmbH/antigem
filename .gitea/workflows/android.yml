@@ -22,7 +22,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main-dev' ||
       github.ref == 'refs/heads/main'
-    runs-on: ${{ vars.ANTIGEM_RUNNER }}
+    runs-on: kriz-build
     timeout-minutes: 150
     env:
       VARIANT: ${{ github.event.inputs.variant }}

@@ -21,7 +21,7 @@ fetch_pinned() {
 }
 fetch_pinned Coding-GmbH/antigem_languages bad027ebc06191dbf42c635ce7756586a29a42e4
 fetch_pinned Coding-GmbH/antigem_plugins d74a78a5ff060deb6432d782fd0051252fe84df1
-fetch_pinned kriz84/termux-x11 991b4302d2e35693ff71c6c8c0e18ef7ec38815a
+fetch_pinned Coding-GmbH/termux-x11 991b4302d2e35693ff71c6c8c0e18ef7ec38815a
 git -C "$BUILD_ROOT/termux-x11" apply "$PWD/scripts/gitea/x11-owner.patch"
 git -C "$BUILD_ROOT/termux-x11" submodule update --init --recursive --depth 1 --jobs 3
 mkdir "$BUILD_ROOT/dist"
