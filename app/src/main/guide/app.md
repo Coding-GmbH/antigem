@@ -92,6 +92,11 @@ Open Settings → Chat & navigation → Sidebar. Turn on **Show agent filter row
 
 Turn on **Show agent icons on chats** to add an icon beside each title. Turn on **Use color for chat icons** to show agent colors independently of the new-chat picker. Agent names, project names and time since last activity have separate switches. Project names are omitted when the workspace is already selected or chats are grouped by workspace. **Icons in the All chats menu** affects only the dropdown.
 
+## Export a chat
+Open the chat’s ⋮ menu or long-press it in the sidebar. Choose **Export Markdown (.md)** or **Export Standalone HTML**. When the export finishes, tap **Open** or find the file in **Downloads/AntiGem/Exports**.
+
+For large chats, stay connected to the same host and leave enough free space for a temporary copy and the saved file. Very long replies can span several assistant blocks. In HTML, very large text blocks keep their original text and line breaks. If a single history record exceeds the transfer limit, the export stops without saving a partial file.
+
 ## Preview math and diagrams
 Open Settings → Chat & navigation → Math & diagrams. Choose **Preview format** to inspect an example without changing any switches. A disabled format shows its source. Turn on the matching format to see a small illustration. For the full renderer, open **Syntax & examples**. Formats marked **Requires the offline bundle** need the download on this device.
 
@@ -99,6 +104,16 @@ Open Settings → Chat & navigation → Math & diagrams. Choose **Preview format
 Open the chat sidebar and find the Codex chat that started the work. Tap the number and arrow beside its title to expand its subagents. Tap a child to open its conversation. A child with its own number can also be expanded. If a filter hides the parent, switch to **All chats** and **All projects**.
 
 In the parent chat, a tool card that identifies one spawned thread also offers **Open subagent chat**. If you missed a live update, reopen the parent chat to load its saved subagent activity.
+
+## Ask a side question with /btw
+
+In an existing chat, type **/btw** followed by a question and send it, even while the agent works. You can also choose **/btw** from the slash menu. The answer uses the chat context without joining the main queue or adding a turn to the main chat. Model usage still counts. Remove attachments before asking.
+
+On supported Codex versions, the side chat starts from a copy of the current conversation. Follow-ups use the same temporary thread. Codex can run tools and change files under the current permissions. Review requests in the side panel. Clearing the panel does not undo changes.
+
+Use **Copy answer** to keep a reply. **Stop side question** stops only the side request. Dismiss the sheet and send **/btw** alone to reopen it. **Clear side questions** or switching chats clears the temporary panel.
+
+Available for supported Antigravity hub chats, OpenCode sessions and active Claude Code sessions with a compatible bridge. In a new chat, send a regular message first. Claude can refer to recent side answers. OpenCode and Antigravity start each question from the main chat. If the command is missing, check the connected host’s agent and bridge versions. Antigravity cloud chats do not offer it.
 
 ## Quick chat controls
 Open Settings → Chat & navigation → Agent picker and turn on **Show control chips above the message box**. Swipe the chips sideways to see more. Tap a level to choose another, a switch such as Thinking to toggle it, or Context to inspect usage. Available chips depend on the agent and model. The sliders beside the model still open the full menu.
@@ -161,6 +176,13 @@ Changing, deleting or making the original variable private leaves saved MCP copi
 ## When environment changes take effect
 Running processes keep their old values. Open a new terminal, start a new run or restart the affected agent. For an MCP server, first update the copied value in its configuration and save. Restart the MCP server if it still uses the old value.
 If old values persist, finish active work first. In the chat sidebar, tap Options → Exit App. If shown, select Also stop the Ubuntu chroot so its agents stop too. Confirm Exit App and reopen AntiGem. Switching apps leaves background processes running.
+
+## Support AntiGem
+Open Settings → About & help → Support AntiGem. The same donation options appear after you tap **Love it** in the feedback prompt.
+
+For Nepal and international donations, tap **Buy Me a Momo**. In India, tap **UPI (India)** to show the QR code. Tap **Open UPI app** to pay on this phone. Check the recipient and enter the amount in your UPI app before confirming.
+
+If the app won’t open the link, scan the code from another device or tap **Save QR code** and choose where to save it. If your UPI app can scan saved images, select the saved picture there. In the prompt, **Back** returns to the choices and **Done** closes the prompt. AntiGem cannot confirm payment status.
 
 ## Check for app updates
 Open Settings → About & help → Updates and tap **Check for Updates**. AntiGem reads the published release list. Tap **Update** to download the APK for your installed build. AntiGem checks its size and checksum before opening the Android installer.

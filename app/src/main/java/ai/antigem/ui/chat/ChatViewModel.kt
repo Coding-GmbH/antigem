@@ -806,11 +806,32 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         isDshActive -> dshBackend.selectModel(modelId)
         else -> agyBackend.selectModel(modelId)
     }
+    internal val sideQuestions = SideQuestionController(viewModelScope, ::sideTarget,
+        ai.antigem.data.agent.side.CodexSideChat(viewModelScope, codexBackend))
+
+    internal fun openSideQuestion(question: String): Boolean {
+        val target = sideTarget()
+        val chat = currentConversation.value
+        val error = when {
+            target == null && chat != null && supportsSideQuestions(chat, claudeBackend.sideSession.value,
+                openCodeBackend.status.value, ai.antigem.data.remote.BridgeInfo.agyCli.value, codexBackend.status.value) &&
+                messages.value.none { it.conversationId == chat.id } -> L.chat.btw.firstMessage
+            target == null -> L.chat.btw.unavailable
+            _attachments.value.isNotEmpty() -> L.chat.btw.textOnly
+            sideQuestions.open(target, question) -> return true
+            else -> L.chat.btw.busy
+        }
+        AppToastHelper.showToast(error, ChatToastType.INFO)
+        return false
+    }
+
     /**
      * `/plu:` plugin skills and custom slash commands are expanded here, for every agent. Attached files go along as a
      * hidden list of their paths at the end (the agent opens them in place). Sends once copies still running are done.
      */
     fun sendMessage(content: String): Boolean {
+        // Also guard shortcuts that bypass ChatInputBar. Never enqueue a side question.
+        sideQuestionText(content)?.let { return openSideQuestion(it) }
         if (content.isBlank() && _attachments.value.isEmpty()) return false
         // The empty draft isn't a normal chat while its DM is being created. Leave a second
         // message in the composer instead of accidentally sending it without the member.
@@ -1354,6 +1375,17 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         else if (isCodexActive) codexBackend.editMessage(targetMsg.id, restored)
         else if (isOpenCodeActive) openCodeBackend.editMessage(targetMsg.id, restoreCode, restored)
         else claudeBackend.editMessage(targetMsg.id, restoreCode, restored)
+    }
+
+    /** Export the selected chat, even if another agent is open or the drawer refreshes during the read. */
+    internal suspend fun exportPages(chat: Conversation, emit: (List<ChatMessage>) -> Unit) {
+        when (chat.agent) {
+            AgentKind.OPENCODE -> openCodeBackend.exportPages(chat.id, emit)
+            AgentKind.CLAUDE -> claudeBackend.exportPages(chat.id, emit)
+            AgentKind.CODEX -> codexBackend.exportPages(chat.id, emit)
+            AgentKind.DSH -> dshBackend.exportPages(chat.id, emit)
+            AgentKind.LOCAL, AgentKind.AGY -> emit(loadHistoryMessages(chat))
+        }
     }
 
     internal suspend fun memoryPages(c: Conversation, tailOnly: Boolean, consume: (List<ChatMessage>) -> Boolean) {
@@ -3036,6 +3068,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     override fun onCleared() {
+        sideQuestions.reset()
         _sharedConversationPreview.value?.discard()
         super.onCleared()
         try {
