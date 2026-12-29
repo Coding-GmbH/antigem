@@ -60,6 +60,23 @@ Danach die offenen Arbeiten unten schrittweise abschließen. Für [Wine](antigem
 
 ### Engine-Stand und Aktualisierung
 
+#### Abgleich vom 29.12.2026
+
+Auf `main-dev` baut AntiGem ab Beta 10 die Engine aus [ce60248e](https://github.com/Coding-GmbH/Droidspaces-OSS/commit/ce60248e022453021c0796b6c2d0a431fa16e285). Gegenüber `e7ccc295` ändert sich an den verwendeten Engine-Quellen nur `src/core/fs.c`. Die Suche liest eine Datei bis zum Treffer oder Dateiende. Ein später Eintrag in einer langen Liste wird damit auch hinter 16 KiB erkannt. Die Versionsangabe bleibt 7.6.0. Die eingebettete BusyBox, der AntiGem-Patch und das Startmodul bleiben gleich.
+
+Beim Vergleich mit [main](https://github.com/ravindu644/Droidspaces-OSS/compare/e7ccc295...c071f8ad) und [dev](https://github.com/ravindu644/Droidspaces-OSS/compare/e7ccc295...2e522628) waren seit `e7ccc295` 13 beziehungsweise 72 Commits hinzugekommen. Für eine spätere Übernahme sind diese Änderungen wichtig.
+
+| Änderung im Original | Bedeutung für AntiGem |
+| --- | --- |
+| [Eigene Routingregeln pro Gast](https://github.com/ravindu644/Droidspaces-OSS/commit/4f41636f) | Damit könnten zwei Gäste unterschiedliche Uplinks nutzen. Zuerst [die Prüfung im Gast-Helfer](../agy_ide_bridge/cmd/guestctl/uplinks.go) und die reservierten Netzbereiche abgleichen. Beim Test zwei Gäste mit WLAN und Mobilfunk, Ausfall der gewählten Schnittstelle, IPv6 und Aufräumen nach Stopp prüfen. Bis dahin bleibt die gemeinsame Uplink-Beschränkung aktiv. |
+| [Gleichzeitiger Start und Stopp](https://github.com/ravindu644/Droidspaces-OSS/commit/3f694e2c) | Sperren für Loop-Geräte und Netzverwaltung prüfen. AntiGems bestehende Regeln zum Erhalt der Android-Einstellungen beibehalten. |
+| [Leere Listen beim Start](https://github.com/ravindu644/Droidspaces-OSS/commit/798130ff) | Der eigene [Konfigurationsschreiber](../agy_ide_bridge/cmd/guestctl/settings.go) ersetzt die Einträge bereits. Beim Wechsel die Reihenfolge von Konfigurationsdatei und Kommandozeilenoptionen testen. |
+| [Zygone](https://github.com/ravindu644/Droidspaces-OSS/commit/6fa1c49e) | Das Original entfernt vor der Umstellung seine X11-, VirGL- und PulseAudio-Integration. Die separate AntiGem-X11-App bleibt erhalten. Vor einem Wechsel den Gast-Desktop getrennt testen. |
+
+**Kernel.** In [der Kernel-Anleitung](https://github.com/ravindu644/Droidspaces-OSS/blob/2e522628/Documentation/Kernel-Configuration.md) ändern sich die Erläuterungen zu optionalen Funktionen. Die aufgeführten `CONFIG_`-Werte bleiben gleich. Die [Anforderungsprüfung](https://github.com/ravindu644/Droidspaces-OSS/blob/2e522628/src/cli/check.c) ergänzt Zygone-Statuswerte und meldet fehlende Pflichtmerkmale im Textmodus per Exit-Code. Im JSON-Modus bleibt `requirements_met` entscheidend. Es wurde kein Gerätekernel verändert oder getestet.
+
+#### Umstellung vom 25.12.2026
+
 **Schritt 3 hat auf Wunsch Vorrang.** Die Schritte 1c und 2 bleiben offen. Der [Vergleich](https://github.com/Coding-GmbH/Droidspaces-OSS/compare/863eed3ccdefc265566d8d11c3dcd48bad86b9d0...e7ccc295ac921849a316d877aafc070b511988ff) umfasst sieben Commits auf dem Zweig `dev` des Forks. Beide Engine-Stände melden 7.6.0. Deshalb identifiziert die Prüfsumme des gesamten Pakets die Installation.
 
 1. Den statischen ARM64-Build auf `e7ccc295` umstellen. BusyBox bleibt bei `ce8fe28e`. Die neue Behandlung langer Mount-Zeilen, des systemd-Netzwerksockets und der IPv4-Weiterleitung prüfen. Bei einer Neuinstallation die Android-Zeitzone an das mitgelieferte Skript übergeben, vorhandene Gastzeitzonen und OpenWrt erhalten.

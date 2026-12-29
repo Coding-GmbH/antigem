@@ -1,6 +1,19 @@
 # AntiGem Dev ausprobieren und den Build prüfen
 
-Stand 25.12.2026 · [Übersicht](antigem-integration.md) · [Sicherung und Wiederherstellung](antigem-sichern.md) · [GitHub und Gitea Actions](antigem-gitea.md)
+Stand 29.12.2026 · [Übersicht](antigem-integration.md) · [Sicherung und Wiederherstellung](antigem-sichern.md) · [GitHub und Gitea Actions](antigem-gitea.md)
+
+## Dateisuche der ARM64-Engine ab Beta 10
+
+Am 29.12.2026 wurde auf `main-dev` der [geprüfte Quellstand](antigem-droidspaces-plan.md#abgleich-vom-29122026) eingebunden. Für den [Regressionstest](../scripts/tests/test_droidspaces_grep.sh) auf einem Linux-Buildrechner muss das benachbarte Droidspaces-Repository den festgelegten Commit enthalten. Aufruf im AntiGem-Ordner mit `bash scripts/tests/test_droidspaces_grep.sh`. Ein anderer Pfad lässt sich über `DROIDSPACES_SOURCE` angeben.
+
+| Test mit dem gepatchten C-Code | Bisher `e7ccc295` | Neu `ce60248e` |
+| --- | --- | --- |
+| Früher Treffer | gefunden | gefunden |
+| Treffer nach 30.000 Bytes | übersehen | gefunden |
+| Treffer am Ende einer 66.000 Zeichen langen Zeile ohne Zeilenumbruch | übersehen | gefunden |
+| Fehlender Suchbegriff, fehlende Datei | 0, −1 | 0, −1 |
+
+Der statische ARM64-Build und die Prüfung der von Gradle zusammengeführten Engine-Assets waren erfolgreich. Die BusyBox blieb bytegleich. Geprüft wurde ein Archiv der Assets. Eine Installation, ein Engine-Wechsel auf Android und ein Neustart waren kein Teil dieses Tests.
 
 ## Engine-Wechsel auf dem S24 Ultra
 
