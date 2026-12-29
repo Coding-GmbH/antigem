@@ -1,7 +1,8 @@
 {
   "3.0.0-beta.9": [
     "Merge upstream Beta 9 and the subsequent chat history, queued message and REA fixes through 8ff55c74. Preserve the fork’s terminal shortcuts, runtime selection, package manager and localized Git controls.",
-    "Use the Coding-GmbH repositories for the Android plugins and translations. Run manual APK jobs on the configured GitHub and Gitea runners with the preinstalled toolchain."
+    "Use the Coding-GmbH repositories for the Android plugins and translations. Run manual APK jobs on the configured GitHub and Gitea runners with the preinstalled toolchain.",
+    "Check the agent connection before showing or changing saved chats, memories, skills and project checkpoints, including when a separate Droidspaces workspace is open in the IDE."
   ],
   "3.0.0-beta.4": [
     "Fix the memory error in Settings → Codex → Plugins. Installed requests installed plugins directly. Discover and Marketplaces search the full selection and show 50 results at a time. Keep local marketplace paths and remote install IDs intact.",

@@ -1,5 +1,6 @@
 package ai.antigem.ui.settings
 
+import ai.antigem.data.daemon.IdeDaemonManager
 import ai.antigem.data.files.storage.StorageEndpoint
 import ai.antigem.data.local.chroot.ChrootManager
 import ai.antigem.data.pc.PcConnect
@@ -23,7 +24,8 @@ internal fun SettingsRecords(content: @Composable (StorageEndpoint) -> Unit) {
         AuthPreferences.currentBridgeHttpUrl
     }
     key(bridge, pc, root) {
-        val endpoint = remember(context) { StorageEndpoint(context) }
+        // These clients use the agent bridge even when the editor has a separate guest workspace.
+        val endpoint = remember(context) { StorageEndpoint(context, IdeDaemonManager) }
         content(endpoint)
     }
 }
