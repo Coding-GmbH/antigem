@@ -2,16 +2,22 @@
 # Use the tools in the shared x64 runner image. Do not change host-wide defaults.
 set -euo pipefail
 
-java_home=${JAVA_HOME_21_X64:-${JAVA_HOME:-}}
-# The runner stacks install Ubuntu OpenJDK alongside the image's default JDK.
-if [[ -z ${JAVA_HOME_21_X64:-} && -x /usr/lib/jvm/java-21-openjdk-amd64/bin/javac ]]; then
-    java_home=/usr/lib/jvm/java-21-openjdk-amd64
-fi
-sdk=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}
-if [[ ! -x "$java_home/bin/javac" || $("$java_home/bin/javac" -version) != "javac 21"* ]]; then
-    echo "The runner image must provide JDK 21 via JAVA_HOME_21_X64 or JAVA_HOME." >&2
+# Ubuntu packages and the hosted tool cache may coexist. Ignore stale paths and JVM warnings.
+java_home=
+for candidate in "${JAVA_HOME_21_X64:-}" "${JAVA_HOME:-}" /usr/lib/jvm/*21* \
+        "${RUNNER_TOOL_CACHE:-/opt/hostedtoolcache}"/Java_*/21*/x64; do
+    [[ -n $candidate && -x "$candidate/bin/javac" && -x "$candidate/bin/java" ]] || continue
+    if version=$("$candidate/bin/javac" -version 2>&1) && grep -Eq '^javac 21([. +_-]|$)' <<<"$version"; then
+        java_home=$candidate
+        break
+    fi
+done
+if [[ -z $java_home ]]; then
+    echo "Missing JDK 21. Check JAVA_HOME_21_X64, JAVA_HOME or the runner's openjdk-21-jdk-headless package." >&2
     exit 1
 fi
+echo "Selected JDK 21 at $java_home"
+sdk=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}
 export JAVA_HOME="$java_home" ANDROID_HOME="$sdk" ANDROID_SDK_ROOT="$sdk"
 export PATH="$JAVA_HOME/bin:$sdk/cmdline-tools/latest/bin:$PATH"
 command -v sdkmanager >/dev/null || { echo "Missing sdkmanager in the runner image" >&2; exit 1; }
