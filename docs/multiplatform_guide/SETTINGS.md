@@ -52,6 +52,20 @@ Phase 24 owns navigation and indexing for every row. Android host indicates a ph
 
 For each line record visible or deliberately absent, route restore and caller return, search in a second locale, the actual effect of a control, persisted state after restart and a link to evidence. Inspect any newly added entries at 38. Preserve page keys even if display labels change.
 
+## Android Settings presentation · 28 December 2026
+
+[Phase 8 source handoff](../eta_ui_guide/PROGRESS.md#2026-12-28--phase-8--settings-previews-and-small-windows). This pass changes Android presentation only. Existing page defaults and row exceptions still govern the real controls, search, restored routes, shortcuts and Jarvis access. No new grants or desktop destinations.
+
+| Pages and children | Owner and requirements |
+|---|---|
+| Home, Search, Appearance, Chat & navigation, Languages, Home screen, Notifications & alerts | Android client, `LOCAL` display and interaction. Samples and trials use synthetic content and visit state. Keep existing OS, launcher, overlay, hardware, installed pack, storage, network and notification requirements on real operations. Bottom navigation describes the main window. |
+| `STEM_RENDERING/settings.stemRendering.previewFormat` | Android, `LOCAL`, visit only. Choosing a format works offline without a renderer. A bundled illustration requires the installed and enabled component. No mutation, service, download, host or Jarvis setting. |
+| Terminal, Jarvis, Read aloud and Teams | Inherit existing destination owners. Display examples are local. Keep the selected runtime and permissions for terminal operations, the selected voice profile for playback, and the existing team and account scope for edits. |
+| Connections, Device tools, Agents and provider pages, Extensions, Data & recovery | Presentation remains local. Preserve `HOST`, `PROFILE`, `ACCOUNT` and `WORKSPACE` limits of the selected resource. Memory, saved chat, agent skill and checkpoint lists are bound to their visit and connection. File-picker exposure and launcher choices affect this Android installation. |
+| About & help, updates and developer tools | Keep existing gates and owners, including build channel, developer unlock and the execution environment for agent updates. |
+
+No device or generated-index evidence is claimed for this source-only pass.
+
 ## New Device Link families
 
 Proposed groups for [DL10](../device_link_guide/DL10.md) and later capability phases. Use the existing generator and resources when implementing. Do not index trusted device names, addresses, pairing codes, private folders or individual data records.
@@ -91,10 +105,12 @@ Proposed groups for [DL10](../device_link_guide/DL10.md) and later capability ph
 | `HOME_SCRIPTS` | Android host | Pending | Keep on phone, review any portable controls |
 | `HOME_TERMINAL` | Android host | Pending | Keep on phone, review any portable controls |
 | `HOME_SECURITY` | Android host | Pending | Keep on phone, review any portable controls |
-| `NOTIFICATIONS` | [37](37.md) | Pending | Pending |
+| `BATTERY` | Android host | Android · `LOCAL` in every connection mode. Automatic timeout is available offline and defaults to 60 minutes for each of the display and background CPU timers. With automatic locking enabled, the running service holds the CPU lock during eligible work while AntiGem is hidden or the screen is off. | Phone only. No change to a connected host. |
+| `NOTIFICATIONS` | [37](37.md) | Android · `LOCAL` | Chat sound defaults on for this installation across all agent hosts. Requires Chat notifications and the matching event. Foreground also requires the banner. Phone notifications follow Android permission and channel settings. No host write or new remote control. |
 | `CONNECTIONS` | [22](22.md) | Pending | Pending |
 | `DEVICE_TOOLS` | [38](38.md) | Pending | Pending |
 | `EXTENSIONS` | [25](25.md) | Pending | Pending |
+| `ANALYTICS` | [Telemetry](../telemetry/README.md) | Officially signed Android stable and beta, standard package. Non-alpha debug gets a local preview with the dashboard offline. Alpha and other releases hide this page. All rows LOCAL in every connection mode. No login or agent required. Offline stop available. Live deletion requires service confirmation. No Jarvis or MCP consent setter. | Deferred pending desktop identity, storage and UI |
 | `DATA_RECOVERY` | [38](38.md) | Pending | Pending |
 | `ABOUT_HELP` | [38](38.md) | Pending | Pending |
 | `AGENT_SELECTION` | [23](23.md) | Pending | Pending |
@@ -136,17 +152,17 @@ Proposed groups for [DL10](../device_link_guide/DL10.md) and later capability ph
 | `GITHUB_IDENTITY` | [29](29.md) | Pending | Pending |
 | `GITHUB_REPOS` | [29](29.md) | Pending | Pending |
 | `APP_RESET` | [38](38.md) | Pending | Pending |
-| `CONNECT_PC` | [DL10](../device_link_guide/DL10.md) | Migrate | Redirect to trusted device setup, never inherit old trust |
+| `CONNECT_PC` | [DL10](../device_link_guide/DL10.md) | Android · `LOCAL`. The switch works offline in every mode. Pairing requires a reachable PC running AntiGem in VS Code. Turning off while using a PC requires confirmation and a restart. | Redirect to trusted device setup, never inherit old trust |
 | `AGENT_TOOLS` | [25](25.md) | Pending | Pending |
 | `PLUGIN_REPOSITORIES` | [25](25.md) | Pending | Pending |
 | `PLUGIN_AUTHORS` | [25](25.md) | Pending | Pending |
 | `WEBVIEW_EXTENSIONS` | Android host | Pending | Keep on phone, review any portable controls |
 | `SLASH_COMMANDS` | [25](25.md) | Pending | Pending |
-| `MCP` | [25](25.md) | Pending | Pending |
-| `AGY_MCP_CATALOG` | [25](25.md) | Pending | Pending |
+| `MCP` | [25](25.md) | Android client, selected Antigravity host and environment. Global command definitions, including disabled ones, stay with that host's bridge. Live actions require its hub. | Pending |
+| `AGY_MCP_CATALOG` | [25](25.md) | Inherits Antigravity MCP ownership. Installing a server requires access to the same configuration and hub. | Pending |
 | `SKILLS_PLUGINS` | [25](25.md) | Pending | Pending |
 | `AGY_PLUGINS` | [25](25.md) | Pending | Pending |
-| `TERMINAL` | [30](30.md) | Pending | Pending |
+| `TERMINAL` | [30](30.md) | Update Linux system, its TalkBack transcript and Change package mirror are Android-only and local to this phone’s Termux environment. The mirror action follows the update row’s UI and search availability. Setup may choose a mirror after extraction, before installation completes. The bundled bridge runs locally without a server. No linked or Jarvis write route. | Pending |
 | `TERMINAL_CONNECTION` | [30](30.md) | Pending | Pending |
 | `TERMINAL_TEXT` | [30](30.md) | Pending | Pending |
 | `TERMINAL_SESSIONS` | [30](30.md) | Pending | Pending |
@@ -159,12 +175,12 @@ Proposed groups for [DL10](../device_link_guide/DL10.md) and later capability ph
 | `BACKUPS` | [38](38.md) | Pending | Pending |
 | `DATA_PROTECTION` | [38](38.md) | Pending | Pending |
 | `PROJECT_CHECKPOINTS` | [29](29.md) | Pending | Pending |
-| `COMMANDS` | [24](24.md) | Pending | Pending |
+| `COMMANDS` | [24](24.md) | Global Turbo and its optional MCP rule affect the selected AGY host, environment and active profile. Require a live settings read, explicit choice and confirmed hub write. Each Android installation remembers the decision locally for that owner. Chat has the same choice on non-cloud AGY sessions. [Source](../../app/src/main/java/ai/antigem/data/agent/agy/AgySecuritySettingsManager.kt), checks pending. | Pending |
 | `ANTIGRAVITY` | [23](23.md) | Pending | Pending |
 | `AGY_ACCOUNT` | [23](23.md) | Pending | Pending |
 | `AGY_ACCOUNTS` | [23](23.md) | Pending | Pending |
 | `AGY_PRIVACY` | [23](23.md) | Pending | Pending |
-| `AGY_RULES` | [23](23.md) | Pending | Pending |
+| `AGY_RULES` | [23](23.md) | Inherits the AGY host and active profile from `COMMANDS`. Manual edits and removals take priority over the Turbo offer. Project presets and artifact review never create a global MCP grant. [Source](../../app/src/main/java/ai/antigem/data/agent/agy/AgyTurboMcp.kt), checks pending. | Pending |
 | `AGY_PROJECTS` | [23](23.md) | Pending | Pending |
 | `AGY_APPROVAL` | [23](23.md) | Pending | Pending |
 | `AGY_CLI` | [23](23.md) | Pending | Pending |
@@ -221,7 +237,7 @@ Proposed groups for [DL10](../device_link_guide/DL10.md) and later capability ph
 | `JARVIS_AGENT` | [34](34.md) | Pending | Pending |
 | `JARVIS_PERSONALITY` | [34](34.md) | Pending | Pending |
 | `JARVIS_SETUP` | [34](34.md) | Pending | Pending |
-| `JARVIS_WAKE` | Android host | Pending | Keep on phone, review any portable controls |
+| `JARVIS_WAKE` | Android host | Local headset gestures require hands-free mode, microphone permission and headset control enabled. | Keep on phone, review any portable controls |
 | `JARVIS_LISTEN` | [34](34.md) | Pending | Pending |
 | `JARVIS_VOICE` | [34](34.md) | Pending | Pending |
 | `JARVIS_TASKS` | [34](34.md) | Pending | Pending |
@@ -232,7 +248,7 @@ Proposed groups for [DL10](../device_link_guide/DL10.md) and later capability ph
 | `UTILITIES` | [38](38.md) | Pending | Pending |
 | `GITHUB` | [29](29.md) | Pending | Pending |
 | `ADB_CONNECT` | Android host | Pending | Keep on phone, review any portable controls |
-| `ANDROID_AUTOMATION` | Android host | Pending | Keep on phone, review any portable controls |
+| `ANDROID_AUTOMATION` | Android host | Virtual screen requires Android 11+ and local shell access. The fallback shares phone sleep and focus. | Keep on phone, review any portable controls |
 | `NETWORK_INTERCEPTOR` | [38](38.md) | Pending | Pending |
 | `REA` | Android host | Pending | Keep on phone, review any portable controls |
 | `REA_GROUPS` | Android host | Pending | Keep on phone, review any portable controls |
@@ -281,7 +297,7 @@ Proposed groups for [DL10](../device_link_guide/DL10.md) and later capability ph
 | `USAGE` | [10](10.md) | Pending | Pending |
 | `PROVIDERS` | [10](10.md) | Pending | Pending |
 | `PERMISSIONS` | [10](10.md) | Pending | Pending |
-| `MCP` | [10](10.md) | Pending | Pending |
+| `MCP` | [10](10.md) | Android client in existing Codex modes. The selected bridge’s Codex user config owns server definitions, enabled state and optional startup seconds. Reads, writes, reload and status checks require that same reachable bridge and Codex. No local fallback. | Shared Codex settings service, desktop UI pending |
 | `PLUGINS` | [10](10.md) | Pending | Pending |
 | `SKILLS` | [10](10.md) | Pending | Pending |
 

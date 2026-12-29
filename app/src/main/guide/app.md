@@ -1,5 +1,11 @@
 # Using AntiGem for Android
 
+## Optional usage statistics
+In official Android stable and beta releases, choose **I agree** to share daily activity or **No thanks** to keep sharing off. No thanks attempts one empty request for the public monthly decline count. Both choices give you full access.
+After an update, **Help AntiGem grow** stays open until you choose. Back leaves the prompt open. If you close the app first, it asks again next time.
+In a debug preview the choices stay on the device. No device ID, check-in, decline or deletion request is sent. The public dashboard is unavailable in preview.
+Open **Settings → Privacy & analytics** on this device. Turn **Share usage statistics** off to stop future check-ins. Turn it on and confirm to resume. To remove the device record and recent history, choose **Delete my analytics data** before uninstalling. If deletion is unconfirmed, reconnect and repeat the action. Public totals and statistical summaries remain.
+
 ## Getting around
 Open the sidebar from chat to see conversation history. The gear opens Settings. Use search there to find a page or jump to a particular control. Search follows the app language. The reference uses English. A result may point to a prerequisite when a feature is off.
 Use the navigation pills, bottom bar or page overview to switch between chat and tools. Back follows the pages you actually visited. In a floating chat, a shortcut opens in that window.
@@ -10,7 +16,8 @@ With Page icons only or Two pills selected under Tap action & overview, tap Try 
 
 ## Bottom navigation
 Open Settings → Chat & navigation → Bottom navigation. Set Navigation style to Bottom bar or Both. Choose Floating pills to turn the bar off and return to your saved pills. This setting controls the main Android window.
-Under Pinned pages and chats, choose at least three pages. You can pin every available page. Drag the handles to change their order. Try the bottom bar is a local preview.
+Under Pinned pages and chats, choose at least three pages. You can pin every available page. Drag the handles to change their order.
+With Floating pills selected, tap **Try the bottom bar** to see the bar without changing your navigation style. Tap or drag across the sample to try a tab. The preview stays in Settings.
 Tap an icon to open a page. Swipe sideways to see more icons. To select by dragging, hold an icon first, slide across the row and release on the page you want.
 In chat, the icons share the message box. The sidebar slides over them. Tap outside the three-dot menu to dismiss it before switching pages.
 In Browser, use the upper row for browser controls and the lower row to switch app pages. Tap the tab count to see open web pages. The app icons stay below the tab overview controls.
@@ -29,7 +36,7 @@ Open Settings → Chat & navigation → Bottom navigation → Pinned pages and c
 During setup, **Allow unrestricted battery use** is optional. Later, open Settings → Battery & background → Manage battery optimization. Approve Android’s request or select AntiGem in the system list. To undo it, return there, select AntiGem and enable optimization. Device administrator protection is separate.
 If a reply stalls when you switch apps, also check AntiGem’s app info under Battery or Background power. On vivo, look for **Allow high background power consumption**. Settings → About & help → Troubleshoot offers the battery request when agents run on this phone. A connection abort can also come from a VPN or network change.
 
-**Keep working with the screen off** gives agent replies, Teams work, on-device generation, Jarvis tasks and Read Aloud a CPU wake lock when you switch apps or lock the phone. **Keep the screen on during work** controls the visible display separately. Automatic timeout defaults to 10 minutes. The display timer starts when work begins. The background timer starts the first time you leave or lock the screen. Returning to the same work does not reset either timer. Finishing work or pausing reading releases its request.
+**Keep working with the screen off** gives agent replies, Teams work, on-device generation, Jarvis tasks and Read Aloud a CPU wake lock when you switch apps or turn off the screen. **Keep the screen on during work** controls the visible display separately. **Automatic timeout** defaults to 60 minutes for each timer. The display timer starts when work begins. The background timer starts the first time you leave AntiGem or turn off the screen. Returning to the same work releases the automatic CPU lock without resetting either timer. Finishing work or pausing reading releases its request.
 For longer work, use **Hold a manual CPU wake lock**, **Acquire wakelock** in the ongoing notification or `termux-wake-lock`. Release it there or use `termux-wake-unlock`. The manual timeout defaults to one hour. Releasing a manual lock leaves independent work running. Both timeouts allow 1 minute to 24 hours. Use the minus and plus buttons for exact minutes. Confirm the battery cost above two hours.
 The Wi-Fi performance lock can increase battery use. On Android 10 and later, low latency requires a Wi-Fi connection, a visible app and the screen on. Battery access and wake locks cannot guarantee that a phone will keep a process or network connection alive.
 
@@ -45,6 +52,15 @@ Tap the tool count in chat to show the steps. Tap a command to inspect its outpu
 
 Check **Failed** for tool errors and commands left unresolved at the end of a reply. For long results, tap **Open full output** to read the complete result.
 
+## Read a wide table in chat
+Tables open in **Grid**. Swipe sideways to scroll all columns together, including the first. On wide tables with three or more columns, tap the stacked cards icon above the table to switch to **Cards**. Tap the grid icon to switch back.
+
+In Cards, tap the chevron beside the number of extra fields to open one row. Tap the double arrow above the cards to **Expand all rows and fields** or **Collapse all cards**. Tables show up to five rows at first. For a seven-row table, tap **Show all 7 rows** to see the rest or **Show fewer rows** to fold them again.
+
+## Zoom in on a chat image
+
+Open the image and pinch or double-tap to zoom. Drag to inspect details. Tap once to hide the controls and again to bring them back. With TalkBack on, the controls stay visible. Use **Reset Zoom** beside **Download** to fit the image back on screen.
+
 ## Chat wallpaper
 Chat starts with no wallpaper. Open Settings → Appearance → Chat wallpaper and scroll below Fade. Tap a scene to apply it immediately. The selected scene has a checkmark. Choose None for a plain chat or Follow light and dark mode for Mountain Mist in light mode and Nebula in dark mode.
 Use Choose picture to pick a photo. AntiGem keeps a local copy that you can select again with My picture. Adjust Fade below the preview to make text easier to read. Photos and built-in scenes have separate fade settings. Soften the picture blurs the whole photo. For blur behind the chat controls, use Settings → Appearance → Glass & motion → Glass effects on a supported device.
@@ -53,9 +69,19 @@ Use Choose picture to pick a photo. AntiGem keeps a local copy that you can sele
 
 Open Settings → Appearance → Glass & motion. Turn off **Menu expansion** for a lighter fade and zoom, then tap **Try menu** to preview it. Devices without full expansion support use the lighter effect automatically. Turning off animations in Android skips both effects.
 
+## Crop a Jarvis picture or shortcut icon
+
+Use the zoom slider to adjust the crop. TalkBack calls it **Picture zoom**. Focus the image and choose **Move left**, **Move right**, **Move up** or **Move down** in its actions. Only directions with room to move are available. A keyboard’s arrow keys also move the picture. Tap **Save** when finished.
+
 ## Preview pet actions
 
 Open Settings → Appearance → Pets → Customize. Under **Try action**, tap any button to preview a reaction. Tap it again to replay it, or tap another button to switch reactions. For imported pets, **What it does while agents work** also lets you preview each animation state.
+
+## Talk to Jarvis from a floating pet
+
+In **Settings → Appearance → Pets**, turn on **Show pet**. Open **Outside the app** and turn on **Show over other apps**. If **Allow** appears, tap it and grant overlay access in Android. Long-press the pet over another app and tap **Talk**. For a shortcut, set **Double-tap** to **Talk to Jarvis** on the same page.
+
+If Jarvis settings open, enable **Turn on Jarvis** and **Floating button & voice**, then try again. Tap **Allow** on the microphone notice and grant access in Android. You can leave the separate Jarvis overlay off. Finish any active voice call before talking to Jarvis.
 
 ## New chat, agent and project
 Start a new chat with the new conversation button or the sidebar. Choose the agent before sending the first message. A conversation keeps its agent. To enable a missing one, open Settings → Agents → Manage agents. Open Settings → Chat & navigation → Agent picker. Choose **Compact** for a menu or **Icon row** to switch agents directly. Swipe the row sideways for more agents. Turn on **Use color in the icon row** for full-color agent badges. The Compact menu always uses color. The examples show both layouts without switching your chat. Status dots keep their colors in either style.
@@ -66,13 +92,41 @@ Open Settings → Chat & navigation → Sidebar. Turn on **Show agent filter row
 
 Turn on **Show agent icons on chats** to add an icon beside each title. Turn on **Use color for chat icons** to show agent colors independently of the new-chat picker. Agent names, project names and time since last activity have separate switches. Project names are omitted when the workspace is already selected or chats are grouped by workspace. **Icons in the All chats menu** affects only the dropdown.
 
+## Preview math and diagrams
+Open Settings → Chat & navigation → Math & diagrams. Choose **Preview format** to inspect an example without changing any switches. A disabled format shows its source. Turn on the matching format to see a small illustration. For the full renderer, open **Syntax & examples**. Formats marked **Requires the offline bundle** need the download on this device.
+
+## Find Codex subagents
+Open the chat sidebar and find the Codex chat that started the work. Tap the number and arrow beside its title to expand its subagents. Tap a child to open its conversation. A child with its own number can also be expanded. If a filter hides the parent, switch to **All chats** and **All projects**.
+
+In the parent chat, a tool card that identifies one spawned thread also offers **Open subagent chat**. If you missed a live update, reopen the parent chat to load its saved subagent activity.
+
 ## Quick chat controls
 Open Settings → Chat & navigation → Agent picker and turn on **Show control chips above the message box**. Swipe the chips sideways to see more. Tap a level to choose another, a switch such as Thinking to toggle it, or Context to inspect usage. Available chips depend on the agent and model. The sliders beside the model still open the full menu.
+
+## Chat notification sound
+Open **Settings → Notifications & alerts** and turn on **Chat notifications**. Under **Presentation**, **Notification sound** is on by default. Turn it off to keep chat alerts quiet. The two vibration switches are independent.
+
+An approval, question, completed reply or error in another chat can play a short chime. With **Banner while AntiGem is open** enabled, you hear it with the banner. In the background, Android handles the notification. Opening a chat or moving an existing request to the notification shade does not play it again.
+
+If alerts stay silent, check notification volume, silent mode and Do Not Disturb. Tap **Android notification settings** on the same page to check the sound assigned to each channel. AntiGem keeps your existing channel choices.
 
 ## Model, thinking, permissions and context
 Tap the model name in the composer to search models, filter providers and see usage when the provider reports it. A missing model can mean the wrong agent, provider, account or an unfinished download. If an agent is busy, it may require waiting for the reply to finish before switching.
 Tap the sliders beside the model name for thinking, effort, mode, permissions, context or prompts. Available controls depend on the agent and model. A two-way choice may be a switch. For agent setup use Settings at the bottom of this menu, equivalent to Settings → Agents → the current agent. Back returns to chat.
 Approvals apply to the requested operation. Read the target and scope before allowing anything. A model's context window is the amount of conversation it can use. A provider's usage quota is a separate limit. Compact summarizes earlier messages and can lose detail. Preserve important instructions before compacting.
+
+## Context and prompt cache
+Tap **Context** above the message box or open the sliders beside the model and choose **Context**. The latest request shows how much of the model’s window the conversation uses. A reply that made several requests can have a larger total in its footer. In Codex, **Compacting** means the summary is still being prepared. After compaction the meter may wait for another request.
+
+Choose **Prompt cache** to see reported reads and writes. When a lifetime is available, the remaining time is an estimate. Reopening the chat does not restart it. **Expiry unknown** means the agent reported cache activity without enough timing information. Some agents provide no cache report.
+
+## Antigravity Turbo and MCP tools
+In a local Antigravity chat, open the sliders and choose **Permissions** → **Turbo**. Check the host shown. **Turbo only** keeps the existing MCP rules. **Also allow all MCP tools** adds a global rule for current and future MCP tools across projects on that host. Only choose this if you trust the tools. Host and administrator restrictions can still require approval.
+
+If Turbo was already on, choose **Keep current rules** to decline the one-time offer. To review or remove a rule, open Antigravity’s **Commands & Permissions** → **Permission rules**. Leaving Turbo removes the rule AntiGem added only if the grant lists are unchanged. A pre-existing or edited rule can stay active. If the hub cannot supply the full configuration, reconnect and refresh before changing permissions.
+
+## Open an Antigravity chat in a browser
+In a non-cloud Antigravity chat, open the sliders and tap **Browser**. Turn on access if needed. Choose **In the app's browser**, **In your browser** or **Copy the link**. When the agent runs on another machine, copy the link and open it on that machine. Each sign-in link works once for two minutes. If it expires, reopen **Browser** to get a fresh link. Keep the link private.
 
 ## Variables in global context
 Open Settings → Agents → Global context. Under Your context, tap Add or open an entry. Place the cursor in the title or instructions, then tap Insert variable to see built-in examples and saved variables. Tap a name to insert it or replace selected text. You can also type `{{` and start a name for suggestions.
@@ -90,6 +144,11 @@ On-device runs downloaded models locally. Check the runtime and installed model 
 ## Environment variables
 Open Settings → Agents → Environment variables → Add variable. Choose Global for local terminals, runs and agents or select one agent under Scope. Enter the name and value, choose whether to keep Private on and tap Save. Tap an existing name to edit or delete it. An agent’s value overrides a global variable with the same name. These settings stay on this phone.
 Private is on by default. It encrypts the saved value and hides it in Settings. A running program can read its variables and may pass them to child processes. To change a private value, enter a replacement. Leave it blank to keep it private and unchanged.
+
+## Check a Codex MCP server
+Open Settings → Agents → Codex → MCP servers. Choose a preset or tap **Edit** beside a server. For a slow server, enter a positive whole number in **Startup timeout (seconds)**, for example 60. Clear the field to use the Codex default. This affects only that server’s startup, not how long a tool can run.
+
+Tap **Save** and check the server’s status. If the connection check fails, the saved entry stays available. Tap **Details** to read a longer error, **Edit** to correct the settings or **Retry** to check again. If Codex couldn’t reload the saved changes, tap **Retry MCP reload**. A successful check applies to the selected Codex host. Open a new chat if an existing chat still lacks the tools.
 
 ## Use a saved variable in an MCP server
 Open the agent’s MCP servers page on this phone and tap **Use saved variable** in the server editor. Private entries are locked because saving the server creates a plain-text copy. Copying from another agent asks for confirmation.
@@ -126,9 +185,20 @@ For one agent, open its CLI settings and tap **Check for updates**. If a newer c
 If Codex runs in Termux and reports a missing `libssl.so.4` or `libcrypto.so.4`, open Settings → Agents → Codex → Account & CLI and tap **Refresh and update Codex and OpenSSL**. This requests both OpenSSL and Codex even if Codex is already current. You can also run `pkg install openssl codex` in the phone's Termux terminal.
 
 ## Sending and revisiting work
+After Send, the outgoing message and Stop can appear while the app is still preparing the request. To cancel, tap **Stop** and confirm. If preparation was cancelled before submission, check the message box for your returned draft and files. If delivery was uncertain, check the conversation before sending again.
+
+To see an image Codex inspected, expand the group of steps and then the file tool. Close either to hide the preview. Generated images remain visible on their own.
+
 Tap + and choose Camera to take a picture or Photo to pick one. Document copies a file from your phone to the agent’s machine. Wait for the upload to finish. From Files shares a reference to the original file, which the agent can read or change if it has access. You can also type @ to find a project file.
-While an answer is running, queue controls can hold a follow-up. Sending now can interrupt the current turn depending on the agent. Stop affects the running work. Review the queue separately. Use the prompt list to revisit earlier questions.
+While an answer is running, queue controls can hold a follow-up. Stop affects the running work. Review the queue separately. Use the prompt list to revisit earlier questions.
 Conversation history, model context, agent memory and project files are separate. For persistent instructions look under Settings → Agents → Global context. Agent memory and Teams member knowledge have their own scopes. Project checkpoints concern files. Before restoring one, review the affected files and preserve later work.
+
+## Send a queued message early
+Tap **↑** beside the message you want to send. In an active Antigravity chat, a regular follow-up goes to the agent’s next step. A running tool may finish first. You can also tap **↑** on a message already waiting in Antigravity’s own queue. If delivery has started, check the chat before trying again.
+
+Codex can take a regular follow-up during its current reply. If **Stop and send** appears, confirm only if you want to interrupt the current work. The other messages stay queued.
+
+If the message can’t go yet, tap **↑** for the reason. **Review request** shows a pending approval or question. **Show agent queue** takes you to messages the agent already has. **Check again** checks the active reply and **Retry** reloads a failed chat read. Neither resends your message.
 
 ## Browse Codex plugins
 Open Settings → Agents → Codex → Plugins. Installed shows your installed plugins. In Discover, type a name to search local and remote plugins. With the search box empty, browsing starts with local marketplaces. Turn on Include remote catalog when browsing to request the full remote list from Codex. This can take longer than searching.
@@ -140,6 +210,11 @@ A skill supplies instructions. An MCP server exposes tools. A plugin can bundle 
 Type / at the start of a message. For help with the app, tap /antigem at the top of the list and enter your question. Browse the sections below for the active agent's commands, skills and app shortcuts, or continue typing a name to search across sections. Exact names appear first. Use /plu: to browse enabled AntiGem plugins and their skills. Manage text expansions under Settings → Extensions → Custom commands.
 If a tool is missing, check the active agent's MCP page, whether the server is enabled and connected, and any required Android permission. Refresh tools or start a fresh chat after setup if needed. A browser tool controls the supported browser. Android Automation controls the phone through separate permissions.
 Settings → Extensions → Agent tools groups shortcuts by enabled agent. Use it to compare MCP servers, skills and supported plugins across agents. Configuring one agent does not automatically configure the rest.
+
+## Stop an Antigravity MCP server
+Open **Settings → Agents → Antigravity → MCP Servers** and turn off the server. AntiGem keeps disabled global commands separately on the agent host so they can’t start another sign-in. Turn the server back on here to restore its command. **Test & Refresh** asks Antigravity to reload its servers.
+
+If a sign-in keeps opening, check that the bridge on the agent host is up to date. Also check for another copy of the server in a workspace or plugin. After active work finishes, restart the agent host’s bridge if a previous connection is still running.
 
 ## Examples of common requests
 “Where can I change Codex approvals?” For the current chat use the sliders menu and look for Permissions. For new chats open Settings → Agents → Codex → Permissions → Approvals.
@@ -174,6 +249,16 @@ Open Settings → Connections → Where agents run → AntiGem containers to sta
 To open one shell in a different system, tap the sessions button beside the lightning bolt and choose New chroot shell or New Droidspaces shell. Open sessions takes you back to a running terminal. A command already running in one shell stays in that system.
 Two systems can share the same projects folder while keeping separate home directories, package databases and build tools. Check the target before installing packages or running a build.
 
+## Choose a Termux package mirror
+After the Termux download, open **Package mirror** on **Choose your tools**. Leave it alone to use Termux’s normal selection. To change it, select a region and choose **Automatic** for rotation within that region, or pick one server. Choose **Use for setup**, then **Upgrade and install**. If a download fails, you can change the mirror before **Retry**.
+
+Later, open **Settings → Terminal → Change package mirror** on the phone running Termux. **Current source** shows the server in use, which can change under automatic selection. **Apply & refresh** saves the choice and refreshes package lists. To restore worldwide rotation, choose **All regions** and **Automatic**. This affects Termux packages only. Bootstrap downloads, GitHub downloads, Ubuntu and remote shells use their own sources.
+
+**Test speed** is optional. It checks the listed HTTPS mirrors and samples up to three responsive ones on your current connection. Samples use up to 768 KiB plus connection overhead. **Stop** cancels the test. Choose a result yourself to use it. A test alone never changes the mirror.
+
+## Read Linux update output with TalkBack
+Open **Settings → Terminal → Update Linux system** and choose **Update**. TalkBack announces the update status. Choose **Read terminal output** to open the latest output as selectable text. Close the text view and open it again for newer lines. You can also use the terminal’s TalkBack actions menu.
+
 ## Termux package configuration prompts
 In AntiGem’s built-in Termux environment, an agent or script running `pkg install -y` without terminal input uses dpkg’s default for changed configuration files. If there is no default, it keeps the current file. Explicit configuration choices take precedence.
 To review a configuration change yourself, run the install in **Terminal**. If dpkg asks which version to keep, press Enter to accept the displayed default.
@@ -196,6 +281,14 @@ Open Settings → Device tools for ADB Connect, Android Automation, Packages and
 For Android development, open Packages and tools and choose the system that will run the build. Use Build tools to select SDK platforms, NDK, CMake and JDK versions. In Build environment, compare the SDK path and Java version in the user shell and the IDE bridge. If a project opens but fails to build, check that its required versions are installed in the selected system.
 REA handles inspection of app packages. Network Interceptor concerns traffic inspection. Captures can contain private data. Avoid asking for unredacted captures, tokens or logs.
 
+## REA reports a missing JADX installation or a possible zip bomb
+Open Settings → Device tools → REA → Setup files. Tap Check for update and install the offered update, or tap Download again. This refreshes installed launchers and can reuse an existing JADX download. In an Ubuntu chroot, tap Check Ubuntu environment to refresh the list.
+If the log says “overlapped components (possible zip bomb)”, use setup files 1.1.4 or later and retry JADX decompiler. These versions check the download against the release SHA-256. If that check fails, leave the existing JAR in place and retry the download.
+If JADX decompiler still shows Install, install it and make sure MCP launcher is installed. Open Check it works → Run health check. If verification fails, review the installation log before retrying.
+
+## Virtual screen and phone sleep
+Open **Settings → Device tools → Android Automation → Open virtual screen**. If Android refuses a separate display group, AntiGem uses the phone’s sleep state. The virtual screen can pause when your phone sleeps, and focus or the keyboard may move to your screen.
+
 ## Network Interceptor after an update
 If you see “Unknown option: serve”, update AntiGem and open Settings → Device tools → Network Interceptor. Tap Download, Start engine or Try again, whichever appears. At startup AntiGem checks the engine and replaces an outdated or damaged copy. A download may require internet access. You can keep your app data.
 In AntiGem's terminal, the engine command is `antigem-netcap`. Another package can provide `netcap`.
@@ -210,6 +303,18 @@ Notes and to-dos are for everyday material. Private Space has separate protectio
 ## Voice, Jarvis and Teams
 Read aloud plays an answer. Dictation turns speech into a draft. Live calls depend on agent and account support. Jarvis has separate voice, listening, wake and task preferences. When audio is missing check the relevant voice profile, quiet mode, microphone permission and playback route.
 Teams groups AI members with roles, tasks and their own conversations. Member preferences and knowledge can differ from an ordinary chat. Jarvis can coordinate tasks when its tools are configured. Never assume a task finished without a result.
+
+## Reopen an Antigravity cloud chat
+Open the saved chat and let the cloud agent wake up. The last saved messages can appear before the live history arrives. If you already sent a follow-up, wait for the reply or an approval. If the chat shows **Retry**, tap it to reload the conversation without sending the message again.
+
+## Follow an Antigravity cloud task with Jarvis
+Ask Jarvis to send a follow-up to the existing cloud chat. While the cloud agent wakes up, the task can stay in **starting**. Open the chat to check for an approval before sending the same request again. A **no progress** alert leaves the watcher active. Jarvis can still report the result when the reply arrives.
+
+## Wake Jarvis with earbuds
+In **Settings → Jarvis → Wake Jarvis**, enable **Hands-free mode** and **Headset button**. Press once to talk or send. Double-tap to wake an idle Jarvis or stop an active one. Jarvis also recognizes earbuds that send **Next** for a double-tap. Another media app can receive these controls instead.
+
+## When dictation stops
+If Android can’t recognize your language, check the languages installed in your phone’s speech service. Check microphone permission and your connection, then start **Live Dictation** again. Text already visible in the draft stays there. For Jarvis, check **Listening & sending → Recognition → Language**. Turn **Hands-free mode** off and back on to retry a failed wake phrase.
 
 ## Listen to a team member’s reply
 In a group, team or side chat, tap the play icon (**Read aloud**) beside the time under a member’s reply. Use the player above the message box to pause, resume, change speed or stop. Tap the text preview to open the full-screen reader.

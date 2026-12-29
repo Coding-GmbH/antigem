@@ -1,4 +1,4 @@
-# AntiGem 3.0.0-beta.7 (beta, build 178) · Settings
+# AntiGem 3.0.0-beta.9 (beta, build 180) · Settings
 English labels follow Settings search. Some controls depend on the device, provider, enabled agents or connection.
 Choose a language or pet before opening its editor. With Ubuntu chroot active, X11 Desktop is directly under Linux integrations.
 
@@ -106,7 +106,7 @@ Auto-run policy, sandbox mode, and tool approvals
 - Artifact Review Policy — Controls whether the assistant asks you to review and approve documents it creates. (search terms: approve documents plans turbo)
 - Files outside the workspace
 - Review File Edits & Writes — Prompt for confirmation before assistant applies file edits or writes code to disk. (search terms: approve confirm changes)
-- Security Presets — Controls terminal command execution and file access outside working directory. (search terms: auto run turbo full machine permissions)
+- Security Presets — Choose command and file permissions. Global Turbo also offers a separate choice to allow all MCP tools. (search terms: auto run turbo full machine permissions allow all mcp tools)
 - Terminal command execution
 - Terminal Sandbox Isolation — Isolates commands in a sandbox without host network access. Keep it off for Hub: commands then run directly in your Termux / Linux environment. (search terms: safe secure container commands)
 
@@ -271,6 +271,8 @@ Sign in with ChatGPT, install, update and restart Codex
 Tools Codex can call: presets and your own servers
 - Android
 - Custom server
+- Retry MCP reload
+- Startup timeout (seconds) — Optional. Leave blank to use the Codex default. This only affects startup. (search terms: startup_timeout_sec connection slow)
 - Browser
 - Custom Plugin MCP
 - Jarvis
@@ -574,14 +576,14 @@ App, chat, terminal and code editor
 Blur strength and menu animations
 - Menu expansion — Expand menus from the button. Turn off for a lighter fade and zoom. (search terms: menu animations dropdown popup transitions miuix)
 - Preview (search terms: glass compare)
-- Blur strength (search terms: glass blur radius percent)
+- Blur strength — 100% is the default. Lower the blur to see sharper mountain ridges. (search terms: glass blur radius percent)
 - Try menu
 - Glass effects — Blur content behind headers, chat controls and menus. Turn off for smoother scrolling. (search terms: glass blur liquid frosted solid)
 - Liquid glass — Bends the background around glass edges. May cause severe lag. (search terms: pure liquid glass lens refraction)
-- Edge refraction (search terms: glass bend lens distortion)
+- Edge refraction — Refraction bends the sun’s rings at the edge of the glass. (search terms: glass bend lens distortion)
 - Reset glass adjustments (search terms: blur liquid glass defaults)
-- Color saturation (search terms: glass color intensity)
-- Surface tint (search terms: glass surface opacity)
+- Color saturation — Saturation changes the intensity of the sunset colors. (search terms: glass color intensity)
+- Surface tint — Tint adds more of your theme’s surface color behind the text. (search terms: glass surface opacity)
 
 ## Settings → Appearance → Pets
 Your floating buddy: pick one, its look, how it behaves and how much battery it may use
@@ -636,7 +638,7 @@ Try its moves, pick its colors and name
 ## Settings → Appearance → Pets → Outside the app
 Stays on the home screen and over other apps after you leave AntiGem. Only the pet itself takes touches.
 - Allow (search terms: pet overlay permission)
-- Double-tap (search terms: pet outside action gesture)
+- Double-tap (search terms: pet outside action gesture jarvis voice talk)
 - Show over other apps — Stays on the home screen and over other apps after you leave AntiGem. Only the pet itself takes touches. (search terms: pet overlay home screen)
 - When (search terms: pet overlay agent)
 
@@ -677,7 +679,7 @@ System, light, dark and Monet colors
 ## Settings → Battery & background
 Battery optimization, screen and CPU wake locks, Wi-Fi and child processes
 - Keep working with the screen off — Keep the CPU awake when you leave AntiGem or turn off the screen during agent replies, Teams work or Read Aloud. (search terms: CPU partial wake lock wakelock background screen off agent teams read aloud)
-- Automatic timeout — 1 min to 24 h. Default 10 min. The display timer starts with work. The CPU timer starts the first time you leave or lock the screen. Each stops early when work ends.
+- Automatic timeout — 1 min to 24 h. Default 1 h. The display timer starts with work. The CPU timer starts the first time you leave AntiGem or turn off the screen. Each stops early when work ends.
 - Child process restrictions — If Android kills terminal or agent processes, look in Developer options for Disable child process restrictions and turn it on if available. This affects all apps. It won’t prevent background freezing. (search terms: phantom processes killed signal 9 terminal x11)
 - Keep the screen on during work — While AntiGem is visible, keep the display on for the same work. You can still lock the screen.
 - Manage battery optimization (search terms: ignore battery optimization exemption)
@@ -761,6 +763,7 @@ Chemistry, graphs, geometry, simulations, circuits and offline Mermaid in chats
 - Offline Mermaid
 - Physics simulations
 - TikZ, circuits & figures
+- Preview format (search terms: example source preview syntax diagram)
 - What to use (search terms: STEM chemistry graphs geometry physics mermaid)
 
 ## Settings → Chat & navigation → Math & diagrams → Agent instructions
@@ -827,7 +830,7 @@ Show, hide and reorder pages
 Placement, lock controls and reset
 - Reset main pill to right center (search terms: switcher pill move back)
 - Pill to preview (search terms: preview move main overview second position)
-- Keep above the input box — While typing in a chat, the pills move up above the input box. Off: they only stay above the keyboard and can sit over the input box. (search terms: keyboard typing pills floating)
+- Keep above the input box — While typing, keep the pills above the chat input instead of just above the keyboard. (search terms: keyboard typing pills floating)
 - Lock the pills in place — Dragging the floating pills moves nothing. The lock button in the open switcher turns this on and off too. (search terms: drag move fixed pin floating)
 - Long-press pill to lock — Hold the collapsed pill to lock or unlock its position (search terms: hold lock unlock collapsed pill)
 - Lock hold duration — How long to press and hold before locking or unlocking, so dragging does not trigger it (search terms: hold delay seconds time lock)
@@ -1554,7 +1557,7 @@ Jarvis' voice, speed, pitch and quiet mode
 Button, wake phrase, hands-free mode and the headset button
 - Add to home screen (search terms: shortcut launcher icon)
 - Hands-free mode — Keeps Jarvis' microphone service running so the wake phrase and the headset button work with the screen off or another app open. A notification shows its state with Talk / Send / Stop. (search terms: screen off background microphone)
-- Headset button — With hands-free on: one press talks (or sends), two presses stop. Works while no music app holds the button. (search terms: earphones bluetooth media)
+- Headset button — With hands-free on, press once to talk or send. Double-tap to wake Jarvis when idle or stop it when active. Works while no music app holds the button. (search terms: earphones earbuds bluetooth media double tap wake)
 - Trigger (search terms: wake phrase hotword button)
 - Wake phrase matching
 - Wake phrases
@@ -1584,8 +1587,18 @@ Alerts, sounds and vibration
 - Chat notifications — Notifications and the in-app banner when a chat needs you or finishes. Off: AntiGem shows none of them. (search terms: alerts push notify)
 - Notify when a chat finishes — With the start of its answer and a Reply field. Also when it stops with an error. (search terms: done complete alert reply)
 - Notify when a chat needs you — Approvals and questions from any chat, with Approve and Deny in the notification. Approving from the lock screen asks you to unlock first. (search terms: approval question alert)
+- Notification sound — Play a short chime for chat banners and phone notifications. Vibration has separate controls. (search terms: chime tone ping audio mute silent completion question permission approval)
 - Android notifications are off for AntiGem.
-- Sound and pop-up — Android's settings for these notifications (search terms: ringtone notification channel android)
+- Android sound and pop-up — Android's settings for these notifications (search terms: ringtone notification channel android)
+
+## Settings → Privacy & analytics
+Optional AntiGem usage statistics for this installation
+- Public statistics (search terms: audience reports)
+- What we collect (search terms: id country IP version retention sponsor)
+- Delete my analytics data (search terms: forget erase remove record history retry)
+- Last successful check-in (UTC)
+- Share usage statistics — Optional AntiGem usage statistics for this installation (search terms: analytics telemetry opt in out consent tracking privacy stop statistics)
+- Privacy and source code (search terms: GitHub protocol)
 
 ## Settings → Teams
 AI members and teams: notifications, quiet hours, budget, growth, fresh chats
@@ -1651,11 +1664,12 @@ AI members and teams: notifications, quiet hours, budget, growth, fresh chats
 
 ## Settings → Terminal
 Font, cursor and colors, and SSH for terminal tabs
+- Change package mirror — Choose a Termux download server on this phone or compare mirror speeds. (search terms: termux pkg apt repository sources list region download speed test termux-change-repo)
 - Open terminal (search terms: open terminal now shell)
 - Default shell — Applies to new tabs. If the shell is missing, the tab uses the system default and your choice stays saved. (search terms: login shell bash zsh fish nushell nu)
 - Local shell — Applies to new tabs. If the shell is missing, the tab uses the system default and your choice stays saved. (search terms: default shell termux ubuntu chroot bash zsh fish nushell nu)
 - Server & SSH shell — Applies to new tabs. If the shell is missing, the tab uses the system default and your choice stays saved. (search terms: default shell ssh server pc tmux bash zsh fish nushell nu)
-- Update Linux system (search terms: termux pkg upgrade packages)
+- Update Linux system (search terms: termux pkg upgrade packages talkback read terminal output)
 
 ## Settings → Terminal → Gestures
 With gesture navigation, a swipe from the left edge is Back. Android lets an app keep only part of the edge (200dp) for itself: in that part, marked by a small line on the edge, the swipe always opens the sessions drawer.

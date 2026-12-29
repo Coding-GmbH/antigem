@@ -14,7 +14,7 @@
 [![Releases](https://img.shields.io/github/v/release/antigem/antigem?style=flat-square&label=Download)](https://github.com/antigem/antigem/releases)
 [![Total GitHub release downloads](https://img.shields.io/github/downloads/antigem/antigem/total?style=flat-square&label=Downloads&color=blue)](#github-downloads)
 
-[Download](https://github.com/antigem/antigem/releases) · [App guide](app-guide/README.md) · [Website](https://antigem.github.io/) · [Docs & guides](https://antigem.github.io/docs/) · [Changelog](CHANGELOG.md) · [AntiGem for PC](https://github.com/antigem/antigem_for_pc) · [Plugin SDK](extension_docs/README.md) · [Discord](https://discord.gg/pJvvTDTc6G) · [WhatsApp community](https://chat.whatsapp.com/IGQX8q9zSVV0RarG70sclV) · [Donate](https://buymemomo.com/antigem)
+[Download](https://github.com/antigem/antigem/releases) · [App guide](app-guide/README.md) · [Website](https://antigem.github.io/) · [Docs & guides](https://antigem.github.io/docs/) · [Changelog](CHANGELOG.md) · [Public statistics](https://antigem-analytics.xantosh121.workers.dev/) · [AntiGem for PC](https://github.com/antigem/antigem_for_pc) · [Plugin SDK](extension_docs/README.md) · [Discord](https://discord.gg/pJvvTDTc6G) · [WhatsApp community](https://chat.whatsapp.com/IGQX8q9zSVV0RarG70sclV) · [Donate](https://buymemomo.com/antigem)
 
 <br>
 
@@ -244,13 +244,15 @@ While [feature requests are paused](ISSUE_GUIDE.md#feature-requests-are-paused),
 
 ## Privacy
 
-Versions before **2.0.8-beta.2** used [TelemetryDeck](https://telemetrydeck.com) to count installs and updates (never chats, prompts, code, files, account emails or API keys). From **2.0.8-beta.2** on it is removed: the app has no analytics or tracking at all and sends nothing about you or how you use it.
+TelemetryDeck was removed in **2.0.8-beta.2**. Upcoming official Android beta and stable releases include [optional usage statistics](docs/telemetry/README.md). Debug builds offer a local preview. Alpha and differently signed releases omit the feature. Activity sharing starts off. Both choices give you the full app.
 
-Why? Honestly, you showed up too fast. So many of you installed AntiGem that the monthly limit of the analytics plan was used up within a few days, and the bigger plan costs more than the maintainer's monthly momo budget 🥟. So we stopped counting you and decided to just be happy you're here.
+- **I agree** allows one successful check-in per active UTC day with a private, linkable device ID, app version and platform. Cloudflare processes the connection IP and estimates the country. Analytics excludes chats, code, files, commands and accounts.
+- **No thanks** attempts one empty request for a monthly decline count without a device ID or app details. Cloudflare still handles the connection. Only closed months with 20 or more responses contribute to the [public totals](https://antigem-analytics.xantosh121.workers.dev/).
+- Open **Settings → Privacy & analytics** to stop sharing or delete the device record before uninstalling. Published aggregates and statistical summaries remain. Android 8+ may recognize the same device after a reinstall, but consent is requested again.
 
 ## Support AntiGem
 
-AntiGem is free, open-source, has no ads and no tracking. It runs on tea, late nights, help from kind [contributors](https://github.com/antigem/antigem/graphs/contributors), and an alarming amount of electricity. Agents don't run on air — they run on electricity, and electricity (and momos) run on money.
+AntiGem is free, open-source and ad-free. It runs on tea, late nights, help from kind [contributors](https://github.com/antigem/antigem/graphs/contributors), and an alarming amount of electricity. Agents don't run on air — they run on electricity, and electricity (and momos) run on money.
 
 If AntiGem has saved you some time, rescued you from a laptop-less emergency, or just made coding on your phone feel unfairly cool, you can help restore the maintainer's momo budget:
 

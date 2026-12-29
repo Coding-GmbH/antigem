@@ -161,7 +161,7 @@ fun GitSourceControlView(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (status?.isGitRepo != false) {
-                    Box {
+                    Box(Modifier.weight(1f)) {
                         Surface(
                             shape = RoundedCornerShape(6.dp),
                             color = ClaudeTerracotta.copy(alpha = 0.15f),
@@ -256,7 +256,7 @@ fun GitSourceControlView(
                     )
                 }
 
-                Spacer(modifier = Modifier.weight(1f))
+                if (status?.isGitRepo == false) Spacer(modifier = Modifier.weight(1f))
 
                 if (status?.isGitRepo != false) {
                     // Pull Button
@@ -269,36 +269,7 @@ fun GitSourceControlView(
 
                     // Push Button with Unpushed Commit Count Badge
                     val unpushedCount = status?.unpushedCount ?: status?.ahead ?: 0
-                    Box {
-                        IconButton(
-                            onClick = { showPushDialog = true },
-                            modifier = Modifier.size(28.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.CloudUpload,
-                                contentDescription = L.ide.gitSourceControlView.push,
-                                tint = if (unpushedCount > 0) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-                        if (unpushedCount > 0) {
-                            Surface(
-                                shape = RoundedCornerShape(10.dp),
-                                color = ClaudeTerracotta,
-                                modifier = Modifier
-                                    .align(Alignment.TopEnd)
-                                    .offset(x = 2.dp, y = (-2).dp)
-                            ) {
-                                Text(
-                                    text = if (unpushedCount > 99) "99+" else "$unpushedCount",
-                                    color = Color.White,
-                                    fontSize = 8.5.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.padding(horizontal = 3.5.dp, vertical = 0.5.dp)
-                                )
-                            }
-                        }
-                    }
+                    GitPushButton(unpushedCount) { showPushDialog = true }
 
                     // Stash Menu
                     Box {
@@ -501,7 +472,7 @@ fun GitSourceControlView(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                                 )
                             }
-                            innerTextField()
+                            ai.antigem.ui.components.FieldViewport(innerTextField)
                         }
                     }
                 )
@@ -1093,7 +1064,7 @@ fun GitSourceControlView(
                                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                                     )
                                 }
-                                innerTextField()
+                                ai.antigem.ui.components.FieldViewport(innerTextField)
                             }
                         }
                     )
@@ -1166,7 +1137,7 @@ fun GitSourceControlView(
                                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                                     )
                                 }
-                                innerTextField()
+                                ai.antigem.ui.components.FieldViewport(innerTextField)
                             }
                         }
                     )
@@ -1451,7 +1422,7 @@ fun GitSourceControlView(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta)
                 ) {
-                    Text(if (unpushedCount > 0) strings.pushCount(unpushedCount) else L.ide.gitSourceControlView.push)
+                    Text(if (unpushedCount > 0) strings.pushCount(unpushedCount) else strings.push)
                 }
             },
             dismissButton = {
@@ -1566,6 +1537,33 @@ private fun SectionHeader(
         }
         Spacer(modifier = Modifier.weight(1f))
         actions?.invoke()
+    }
+}
+
+@Composable
+internal fun GitPushButton(count: Int, onClick: () -> Unit) {
+    val push = L.ide.gitSourceControlView.push
+    Row(
+        Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics(mergeDescendants = true) {
+                contentDescription = if (count > 0) "$push ($count)" else push
+            }.padding(horizontal = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(Icons.Default.CloudUpload, contentDescription = null,
+            tint = if (count > 0) ClaudeTerracotta else MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.size(16.dp))
+        if (count > 0) {
+            Text(if (count > 99) "99+" else count.toString(),
+                modifier = Modifier.clearAndSetSemantics {}
+                    .background(ClaudeTerracotta, RoundedCornerShape(10.dp))
+                    .padding(horizontal = 4.dp, vertical = 1.dp),
+                color = Color.White, fontSize = 10.sp, lineHeight = 13.sp,
+                fontWeight = FontWeight.Bold, maxLines = 1)
+        }
     }
 }
 
