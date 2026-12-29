@@ -678,7 +678,10 @@ fun ChatInputBar(
     val queueEnabled = messageQueue?.settings?.collectAsState()?.value?.enabled == true
     val steerableDraft by remember(textFieldState) { derivedStateOf { canSteerMessage(textFieldState.text) } }
     val steering = messageQueue?.canSteerFromComposer?.collectAsState()?.value == true && steerableDraft
-    val addingToQueue = queueEnabled && !steering && (isStreaming || isBackgroundActive || appQueue != null)
+    val sideQuestion by remember(textFieldState) {
+        derivedStateOf { ai.antigem.ui.chat.isSideQuestion(textFieldState.text) }
+    }
+    val addingToQueue = !sideQuestion && queueEnabled && !steering && (isStreaming || isBackgroundActive || appQueue != null)
     val familyColor = if (selectedModel.family == ModelFamily.CLAUDE) ClaudeTerracotta else GeminiBlue
     val voice = isRecordingAudio || isLiveDictating || isTranscribingAudio
     val cancelPress = remember { MutableInteractionSource() }
@@ -831,7 +834,7 @@ fun ChatInputBar(
                         onDictate = if (voiceEnabled && !isStreaming && !voice) ::startLiveDictation else null,
                         action = action,
                         blocked = if (!sending) null else blocked ?: L.chat.screen.chooseApiModel.takeIf { needsApiModel },
-                        warning = sending && (isBackgroundActive || (isStreaming && !addingToQueue && !steering)),
+                        warning = sending && !sideQuestion && (isBackgroundActive || (isStreaming && !addingToQueue && !steering)),
                         separateStop = isStreaming && canSend, onStop = onStopStreaming,
                         onPrimary = {
                             when (action) {
