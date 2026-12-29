@@ -1,6 +1,8 @@
 package ai.antigem.ui.components
 
 import ai.antigem.theme.terminalWallpaper
+import ai.antigem.ui.foundation.UiDropdownMenu
+import ai.antigem.ui.foundation.dropdownOutline
 import android.content.Context
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -1160,7 +1162,7 @@ fun LocalTerminalContent(
                         }
 
                         // Floating Sessions Dropdown Menu
-                        DropdownMenu(
+                        UiDropdownMenu(
                             expanded = isVisible && isTabsMenuExpanded,
                             onDismissRequest = { isTabsMenuExpanded = false },
                             properties = PopupProperties(
@@ -1168,7 +1170,9 @@ fun LocalTerminalContent(
                                 dismissOnClickOutside = true,
                                 dismissOnBackPress = true
                             ),
-                            modifier = Modifier.width(310.dp).background(ai.antigem.theme.AppColors.editorPanel)
+                            modifier = Modifier.width(310.dp),
+                            containerColor = ai.antigem.theme.AppColors.editorPanel,
+                            border = dropdownOutline(ai.antigem.theme.AppColors.editorText)
                         ) {
                             SessionDestinations(activeSession, !isSyncingTmux && !showDroidspaces,
                                 onGuest = { guestRequest = it }, onManage = { manageWorkspace = true },

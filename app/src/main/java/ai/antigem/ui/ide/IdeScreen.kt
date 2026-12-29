@@ -1453,7 +1453,7 @@ private fun IdeContent(
                                                     fontFamily = FontFamily.Monospace
                                                 )
                                             }
-                                            innerTextField()
+                                            ai.antigem.ui.components.FieldViewport(innerTextField)
                                         }
                                     )
                                     if (findQuery.isNotEmpty()) {
