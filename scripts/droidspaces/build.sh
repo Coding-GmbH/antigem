@@ -58,7 +58,7 @@ if [[ -n ${MUSL_SYSROOT:-} ]] || ! musl_ready; then
     musl_ready || { echo "Check musl-dev:arm64 and linux-libc-dev:arm64 under ${root:-/}" >&2; exit 1; }
 fi
 
-checkout "$scratch/src" "$source_tree" https://github.com/kriz84/Droidspaces-OSS.git "$revision"
+checkout "$scratch/src" "$source_tree" https://github.com/Coding-GmbH/Droidspaces-OSS.git "$revision"
 [[ $(git -C "$scratch/src" rev-parse HEAD:external/busybox) == "$busybox" ]]
 checkout "$scratch/src/external/busybox" "$helper_tree" https://github.com/Droidspaces/busybox-droidspaces.git "$busybox"
 cd "$scratch/src"
@@ -81,7 +81,7 @@ cp LICENSE "$dest/Droidspaces.LICENSE"
 cp external/busybox/LICENSE "$dest/BusyBox.LICENSE"
 patch=$(sha256sum "$here/antigem.patch")
 cat > "$dest/sources.txt" <<EOF
-Droidspaces 7.6.0 (GPL-3.0-or-later) https://github.com/kriz84/Droidspaces-OSS/tree/$revision
+Droidspaces 7.6.0 (GPL-3.0-or-later) https://github.com/Coding-GmbH/Droidspaces-OSS/tree/$revision
 AntiGem changes: scripts/droidspaces/antigem.patch (${patch%% *})
 BusyBox (GPL-2.0-only) https://github.com/Droidspaces/busybox-droidspaces/tree/$busybox
 Build: scripts/droidspaces/build.sh

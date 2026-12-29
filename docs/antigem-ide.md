@@ -87,7 +87,7 @@ git remote get-url --push origin
 test -S "$SSH_AUTH_SOCK" && printf '%s\n' 'SSH-Agent-Socket vorhanden'
 ```
 
-Die Remote-Adresse kann bei HTTPS Zugangsdaten enthalten. Nur lokal ansehen. Ein vorhandener Socket sagt noch nichts über den passenden Schlüssel oder die Schreibberechtigung auf GitHub aus. Ein privates Repository, ein falscher Eigentümer und ein abweichender Benutzer sind getrennt zu prüfen. Beim X11-Fork ist das erwartete Ziel `git@github.com:kriz84/termux-x11.git`.
+Die Remote-Adresse kann bei HTTPS Zugangsdaten enthalten. Nur lokal ansehen. Ein vorhandener Socket sagt noch nichts über den passenden Schlüssel oder die Schreibberechtigung auf GitHub aus. Ein privates Repository, ein falscher Eigentümer und ein abweichender Benutzer sind getrennt zu prüfen. Beim X11-Fork ist das erwartete Ziel `git@github.com:Coding-GmbH/termux-x11.git`.
 
 ## Dateien und Symbole finden
 

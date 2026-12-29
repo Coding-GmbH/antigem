@@ -5,6 +5,11 @@ See [CHANGELOG.md](CHANGELOG.md) for upstream changes.
 
 Edit `scripts/changelog_dev.json` and run `python3 scripts/changelog_dev.py` to regenerate this file.
 
+## 3.0.0-beta.10
+
+- Merge upstream Beta 10 through 21bb781d, including side questions and memory limits for Markdown and HTML exports. Keep the fork’s tool and container translations.
+- Use Coding-GmbH for the pinned Droidspaces and Termux:X11 sources. Select the Gitea build runner directly with kriz-build and accept Ubuntu OpenJDK 21 from the runner image.
+
 ## 3.0.0-beta.9
 
 - Merge upstream Beta 9 and the subsequent chat history, queued message and REA fixes through 8ff55c74. Preserve the fork’s terminal shortcuts, runtime selection, package manager and localized Git controls.

@@ -3,6 +3,10 @@
 set -euo pipefail
 
 java_home=${JAVA_HOME_21_X64:-${JAVA_HOME:-}}
+# The runner stacks install Ubuntu OpenJDK alongside the image's default JDK.
+if [[ -z ${JAVA_HOME_21_X64:-} && -x /usr/lib/jvm/java-21-openjdk-amd64/bin/javac ]]; then
+    java_home=/usr/lib/jvm/java-21-openjdk-amd64
+fi
 sdk=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}
 if [[ ! -x "$java_home/bin/javac" || $("$java_home/bin/javac" -version) != "javac 21"* ]]; then
     echo "The runner image must provide JDK 21 via JAVA_HOME_21_X64 or JAVA_HOME." >&2
