@@ -2,7 +2,7 @@
 
 Im gewünschten Repository **Actions → AntiGem Dev APKs → Run workflow** öffnen. Für den Entwicklungsstand `main-dev` wählen, für den freigegebenen Stand `main`. Beide Abläufe starten von Hand. Beim Synchronisieren von `version.json` bleibt die Release-Automatik des Originalprojekts im Fork inaktiv.
 
-- Auf [GitHub](https://github.com/kriz84/antigem/actions/workflows/android.yml) den [GitHub-Workflow](../.github/workflows/android.yml) verwenden. Der Job veröffentlicht im GitHub-Fork. Bei einem öffentlichen Repository sind die Downloads öffentlich.
+- Auf [GitHub](https://github.com/Coding-GmbH/antigem/actions/workflows/android.yml) den [GitHub-Workflow](../.github/workflows/android.yml) verwenden. Der Job veröffentlicht im GitHub-Fork. Bei einem öffentlichen Repository sind die Downloads öffentlich.
 - Auf Gitea im Repository **kriz/antigem** den [Gitea-Workflow](../.gitea/workflows/android.yml) verwenden. Der Job veröffentlicht nur auf diesem Server.
 - Beide nutzen dieselben [Build-Skripte](../scripts/gitea). Jeder Lauf holt `termux-am` und `termux-terminal-emulator` mit `git submodule update --init --depth 1 termux-am termux-terminal-emulator` und vergleicht beide Commits mit dem gewählten Projektstand. Aus diesen Quellen entstehen `am.apk` und `libtermux.so` für das Terminal.
 
@@ -14,7 +14,14 @@ Im gewünschten Repository **Actions → AntiGem Dev APKs → Run workflow** öf
 | `release` | Release mit eigenem Release-Schlüssel bauen | Ein Vorabrelease |
 | `both` | Erst Debug, dann Release bauen und prüfen | Ein gemeinsames Vorabrelease |
 
-`check` und `verify` brauchen keine hinterlegten Signierschlüssel. Für den ersten Versuch `check` auswählen. `verify` benötigt mehrere GB für Android SDK, zwei NDKs, Go, Gradle und die Quellen. Nur auf einem vertrauenswürdigen Runner starten. Der Job verwendet das Label `ubuntu-latest` und benötigt Linux x86_64, Internetzugang und auf Gitea zusätzlich Zugriff auf die interne Serveradresse. Die benötigten Pakete installiert der Job auf dem temporären Runner.
+`check` und `verify` brauchen keine hinterlegten Signierschlüssel. Für den ersten Versuch `check` auswählen. `verify` benötigt mehrere GB für Android SDK, zwei NDKs, Go, Gradle und die Quellen. Nur auf einem vertrauenswürdigen Runner starten. Beide Jobs erwarten Linux x86_64 mit Internetzugang. Gitea muss zusätzlich über seine interne Serveradresse erreichbar sein.
+
+## Eigene Runner einrichten
+
+- **GitHub** wählt den Organisations-Runner über `[self-hosted, Linux, X64, kriz-build]` aus. Der Runnername ist kein Label. Unter [Runner groups](https://github.com/organizations/Coding-GmbH/settings/actions/runner-groups) den Zugriff der Gruppe für das öffentliche Repository prüfen. [GitHub erlaubt standardmäßig nur private Repositories](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access). Den Zugriff bei Bedarf auf ausgewählte Repositories beschränken. Die [Runner des Repositories](https://github.com/Coding-GmbH/antigem/actions/runners) zeigen, wer tatsächlich verfügbar ist.
+- **Gitea** verwendet die Actions-Variable `ANTIGEM_RUNNER` des Repositories. Dort das eindeutige [Label](https://docs.gitea.com/runner/labels/) des neuen Runners für das ChristopherHX-Image eintragen. Im Wert steht nur der Teil vor `:docker://`. Die Zuordnung zum Image bleibt auf dem Runner.
+- **Beide Systeme** verwenden das eingerichtete Image mit JDK 21 (`JAVA_HOME_21_X64` oder `JAVA_HOME`), Go mit Toolchain-Unterstützung, Android SDK samt `sdkmanager`, Git und Python 3. GitHub benötigt zusätzlich `gh`. [toolchain.sh](../scripts/gitea/toolchain.sh) prüft diese Werkzeuge auch bei `check`. Die übrigen Varianten installieren die benötigten Pakete über APT und den SDK-Manager. Dafür eine isolierte Build-Umgebung mit passenden Rechten verwenden.
+- **Öffentlicher Fork** – Der manuelle GitHub-Job holt den ausgewählten Commit in ein neues temporäres Verzeichnis und funktioniert mit der Actions-Richtlinie `local_only`. Keine fremden Pull Requests auf dem eigenen Runner ausführen. Die Freigabe für öffentliche Repositories kann auch andere Workflows betreffen. Nur geprüfte Workflows und vertrauenswürdige Änderungen auf `main` und `main-dev` zulassen.
 
 Der Android-Build auf dem Runner erlaubt dem Gradle-Prozess bis zu 10 GiB Java-Heap und vier logische Prozessoren. Kotlin läuft in diesem Prozess. Ein vollständiger Neubau hat die früheren 4 GiB beim Kompilieren überschritten. Der Container braucht zusätzlich Platz für native Bibliotheken und andere Prozesse. Der lokale Build auf dem Telefon behält seine eigenen Speichergrenzen.
 
@@ -114,4 +121,4 @@ Ein neuer Tag enthält Version, Kurz-Commit und Laufnummer. Der Job prüft Namen
 - **Fehlendes Secret** – Schreibweise und Geltungsbereich prüfen. Bei `both` sind alle fünf Einträge erforderlich.
 - **HTTP 403 beim Veröffentlichen** – Der Job verwendet `GITEA_TOKEN` mit `contents: write`. Die maximalen Rechte der Instanz, des Besitzers und des Repos können diese Anforderung begrenzen. [Gitea-Dokumentation zu Job-Token](https://docs.gitea.com/usage/actions/token-permissions/)
 - **HTTP 413 beim Upload** – Größenlimit für Anhänge in Gitea und im vorgeschalteten Proxy prüfen. Die Haupt-APK ist wesentlich größer als die X11-APK.
-- **Neue Abhängigkeiten übernehmen** – [prepare.sh](../scripts/gitea/prepare.sh) bindet `kriz84/antigem_languages`, `kriz84/antigem_plugins` und `kriz84/termux-x11` über feste Git-Commits ein. Nach einer Änderung der Pins den X11-Patch und beide Varianten mit `verify` prüfen. Der Patch wird nur in der Arbeitskopie des Runners angewendet.
+- **Neue Abhängigkeiten übernehmen** – [prepare.sh](../scripts/gitea/prepare.sh) bindet `Coding-GmbH/antigem_languages`, `Coding-GmbH/antigem_plugins` und `kriz84/termux-x11` über feste Git-Commits ein. Nach einer Änderung der Pins den X11-Patch und beide Varianten mit `verify` prüfen. Der Patch wird nur in der Arbeitskopie des Runners angewendet.

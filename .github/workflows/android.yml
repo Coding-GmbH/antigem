@@ -20,23 +20,32 @@ permissions:
 jobs:
   android:
     if: >-
-      github.ref == 'refs/heads/main-dev' ||
-      github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+      github.repository == 'Coding-GmbH/antigem' &&
+      (github.ref == 'refs/heads/main-dev' || github.ref == 'refs/heads/main')
+    runs-on: [self-hosted, Linux, X64, kriz-build]
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 150
     env:
       VARIANT: ${{ github.event.inputs.variant }}
       DEBUG_ID: ${{ vars.DEBUG_APPLICATION_ID || 'ai.antidev' }}
       RELEASE_ID: ${{ vars.RELEASE_APPLICATION_ID || 'ai.antirel' }}
     steps:
-      - name: Checkout the selected commit and version history
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          fetch-depth: 0
-          persist-credentials: false
+      # The public fork allows only local actions. Never reuse files from an earlier job.
+      - name: Fetch the dispatched commit and its full history
+        run: |
+          root=$(mktemp -d "$RUNNER_TEMP/antigem.XXXXXXXX")
+          echo "BUILD_ROOT=$root" >> "$GITHUB_ENV"
+          git init -q "$root/source"
+          cd "$root/source"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --no-tags origin "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
 
       - name: Fetch pinned Termux builds (am.apk and terminal JNI)
-        shell: bash
+        working-directory: ${{ env.BUILD_ROOT }}/source
         run: |
           git submodule update --init --depth 1 termux-am termux-terminal-emulator
           for module in termux-am termux-terminal-emulator; do
@@ -44,47 +53,31 @@ jobs:
           done
 
       - name: Check runner, package IDs, scripts and changelog
-        shell: bash
-        run: |
-          bash scripts/gitea/check.sh
-          echo "BUILD_ROOT=$(mktemp -d "${RUNNER_TEMP:-/tmp}/antigem.XXXXXXXX")" >> "$GITHUB_ENV"
+        working-directory: ${{ env.BUILD_ROOT }}/source
+        run: bash scripts/gitea/check.sh
 
-      - name: Set up Java 21
-        if: env.VARIANT != 'check'
-        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
-        with:
-          distribution: temurin
-          java-version: '21'
-
-      - name: Set up Go
-        if: env.VARIANT != 'check'
-        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
-        with:
-          go-version-file: agy_ide_bridge/go.mod
-          cache: false
-
-      - name: Set up Android SDK
-        if: env.VARIANT != 'check'
-        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
-        with:
-          log-accepted-android-sdk-licenses: false
-          packages: platform-tools
+      - name: Select the runner image's Java, Go and Android SDK
+        working-directory: ${{ env.BUILD_ROOT }}/source
+        run: bash scripts/gitea/toolchain.sh
 
       - name: Prepare pinned X11, language and Android build tools
         if: env.VARIANT != 'check'
+        working-directory: ${{ env.BUILD_ROOT }}/source
         run: bash scripts/gitea/prepare.sh
 
       - name: Build pinned ARM64 container engine
         if: env.VARIANT != 'check'
+        working-directory: ${{ env.BUILD_ROOT }}/source
         run: bash scripts/gitea/engine.sh
 
       - name: Build Network Interceptor for Android ARM64
         if: env.VARIANT != 'check'
+        working-directory: ${{ env.BUILD_ROOT }}/source
         run: bash scripts/netcap_release/netcap_release.sh build-arm64 "$BUILD_ROOT"
 
       - name: Test both variants with disposable keys and no publication
         if: env.VARIANT == 'verify'
-        shell: bash
+        working-directory: ${{ env.BUILD_ROOT }}/source
         run: |
           for variant in debug release; do
             bash scripts/gitea/build.sh "$variant"
@@ -97,6 +90,7 @@ jobs:
           ANTIGEM_STORE_PASSWORD: android
           ANTIGEM_KEY_ALIAS: androiddebugkey
           ANTIGEM_KEY_PASSWORD: android
+        working-directory: ${{ env.BUILD_ROOT }}/source
         run: bash scripts/gitea/build.sh debug
 
       - name: Build and verify signed Release pair
@@ -106,10 +100,12 @@ jobs:
           ANTIGEM_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
           ANTIGEM_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           ANTIGEM_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        working-directory: ${{ env.BUILD_ROOT }}/source
         run: bash scripts/gitea/build.sh release
 
       - name: Check the entire download set and produce SHA256SUMS
         if: env.VARIANT != 'check'
+        working-directory: ${{ env.BUILD_ROOT }}/source
         run: python3 scripts/gitea/publish.py prepare
 
       - name: Publish verified files to GitHub Releases
@@ -119,11 +115,11 @@ jobs:
           REPO: ${{ github.repository }}
           REVISION: ${{ github.sha }}
           RUN_ID: ${{ github.run_id }}
+        working-directory: ${{ env.BUILD_ROOT }}/source
         run: python3 scripts/gitea/publish.py github
 
       - name: Remove temporary build files
         if: always()
-        shell: bash
         run: |
           if [[ ${BUILD_ROOT:-} == "${RUNNER_TEMP:-/tmp}"/antigem.???????? ]]; then
             rm -rf -- "$BUILD_ROOT"
