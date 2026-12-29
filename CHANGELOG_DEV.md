@@ -5,6 +5,11 @@ See [CHANGELOG.md](CHANGELOG.md) for upstream changes.
 
 Edit `scripts/changelog_dev.json` and run `python3 scripts/changelog_dev.py` to regenerate this file.
 
+## 3.0.0-beta.9
+
+- Merge upstream Beta 9 and the subsequent chat history, queued message and REA fixes through 8ff55c74. Preserve the fork’s terminal shortcuts, runtime selection, package manager and localized Git controls.
+- Use the Coding-GmbH repositories for the Android plugins and translations. Run manual APK jobs on the configured GitHub and Gitea runners with the preinstalled toolchain.
+
 ## 3.0.0-beta.7
 
 - Merge five upstream commits through 93f347f2 and the Beta 7 version update at 851de644 (build 178). Keep the upstream terminal shell preferences, Mini Apps controls, agent icons, UI fixes, ACP discussion, agent update settings and published release feed. Document the two-stage sync and conflict preview.

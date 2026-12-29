@@ -4,7 +4,7 @@ Stand 21.12.2026 · [Änderungen des Forks](../CHANGELOG_DEV.md) · [Original](.
 
 ## Was in main steckt
 
-Ausgangspunkt ist unser letzter Entwicklungsstand [d35e23be](https://github.com/kriz84/antigem/commit/d35e23be1045d0cfeb35a29e51b93d4d596f549c). Der umbenannte GitHub-Zweig `main` stand auf `97c22b47`. Alle seine Commits sind bereits in `d35e23be` enthalten.
+Ausgangspunkt ist unser letzter Entwicklungsstand [d35e23be](https://github.com/Coding-GmbH/antigem/commit/d35e23be1045d0cfeb35a29e51b93d4d596f549c). Der umbenannte GitHub-Zweig `main` stand auf `97c22b47`. Alle seine Commits sind bereits in `d35e23be` enthalten.
 
 Der zweite Elternstand kommt vom [Original auf main](https://github.com/antigem/antigem/commit/7c4e4b7598866a5f6d257b04c777253fa9d72491). Die 80 neuen Commits umfassen die V3-Alphas, Beta 1 und fünf weitere Commits nach dem Beta-Changelog. Git fand 28 Konflikte. V3 hat unter anderem drei alte Einstellungsseiten entfernt und ihre Funktionen auf mehrere neue Seiten verteilt.
 

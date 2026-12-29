@@ -185,7 +185,7 @@ Die beiden Testgäste wurden über den Installer und die Droidspaces-Engine auf 
 
 ## AntiGem V3 Beta 1 auf main und main-dev
 
-**AntiGem-3.0.0-beta.1-Dev.apk** · ARM64-Debug · `ai.antidev` · Code 172 · Build aus [1c528e5c](https://github.com/kriz84/antigem/commit/1c528e5ca87eedb221d97661268e3288b83890c7) · Sprachen `8b446ec`. [Wechsel von V2 und neue Menüpfade](antigem-v3-migration.md)
+**AntiGem-3.0.0-beta.1-Dev.apk** · ARM64-Debug · `ai.antidev` · Code 172 · Build aus [1c528e5c](https://github.com/Coding-GmbH/antigem/commit/1c528e5ca87eedb221d97661268e3288b83890c7) · Sprachen `8b446ec`. [Wechsel von V2 und neue Menüpfade](antigem-v3-migration.md)
 
 SHA-256 der APK · `0a2bcb29f383fd7bc0e69a15e5eddd2c728d06a9bfc0d590d30595659cf71272`
 
